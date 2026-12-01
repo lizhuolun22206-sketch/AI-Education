@@ -79,3 +79,12 @@ node tests/task_integrity_state.cjs
 这是包含 Python 后端的应用。部署时运行 `uvicorn app.main:app --host 0.0.0.0 --port "$PORT"`，配置 HTTPS、持久数据库目录和数据库备份。GitHub 用于保存与更新源码；在 Render 中部署时保留现有环境变量和持久数据库配置。源码包更新不会自动修改托管服务配置。
 
 仓库不包含真实学生记录、账号数据库、登录 Cookie 或本机 API 密钥。
+
+## 贡献者
+
+本项目由以下成员合作完成：
+
+- [Taoenze0107](https://github.com/Taoenze0107)
+- [lizhuolun22206-sketch](https://github.com/lizhuolun22206-sketch)
+
+原始仓库：<https://github.com/Taoenze0107/AI-Education>
