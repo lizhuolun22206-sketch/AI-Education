@@ -29,6 +29,6 @@ if errorlevel 1 goto failed
 exit /b 0
 :failed
 echo Startup failed. Python 3.11 or newer and internet access are needed for the first installation.
-echo Read the message above, then see QUICKSTART.md for manual startup.
+echo Read the message above, then see docs\quickstart.md for manual startup.
 pause
 exit /b 1

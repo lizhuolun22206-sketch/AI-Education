@@ -24,14 +24,15 @@ function restoreCatalogStartup(){
   window.restoreExperimentDraftFields?.();
 }
 function catalogTopic(id) { return catalogTopics.find(t => t.experiment_id === id); }
+function catalogText(value) { return window.uiLocale?.text(value) ?? value; }
 // Filtering only changes the available choices; it never changes the active record.
 function prepareExperimentChoices(topics, experiments, aliases, query) {
   const terms = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const entries = topics.map(topic => ({id:topic.experiment_id, title:topic.title, area:topic.area,
-    search:[topic.title,topic.experiment_id,topic.summary,topic.relation,
+    search:[topic.title,catalogText(topic.title),topic.experiment_id,topic.summary,catalogText(topic.summary),topic.relation,
       ...aliases.filter(item=>item.experiment_ids.includes(topic.experiment_id)).map(item=>item.label)].join(" ").toLocaleLowerCase()}));
   const known = new Set(entries.map(entry=>entry.id));
-  for (const [id,title] of Object.entries(experiments)) if (!known.has(id)) entries.push({id,title,area:"other",search:`${id} ${title}`.toLocaleLowerCase()});
+  for (const [id,title] of Object.entries(experiments)) if (!known.has(id)) entries.push({id,title,area:"other",search:`${id} ${title} ${catalogText(title)}`.toLocaleLowerCase()});
   return entries.filter(entry=>terms.every(term=>entry.search.includes(term)));
 }
 function renderExperimentChooser() {
@@ -111,7 +112,7 @@ function catalogFilterRows(){
     if(button.dataset.catalogMode==="interactive")button.textContent=`可调交互课（${interactiveIds.size}）`;
   }
   const chosen=catalogBooks.find(b=>b.book_id===catalogBook),allowed=chosen?new Set(chosen.items.flatMap(i=>i.experiment_ids)):null,aliases=chosen?chosen.items:catalogBooks.flatMap(b=>b.items);
-  const topics=catalogTopics.filter(t=>(!interactiveOnly||interactiveIds.has(t.experiment_id))&&(!allowed||allowed.has(t.experiment_id))&&(!catalogArea||t.area===catalogArea)&&(!query||JSON.stringify([t.title,t.summary,t.goal,t.relation,aliases.filter(i=>i.experiment_ids.includes(t.experiment_id)).map(i=>i.label),t.cases.map(c=>[c.description,c.questions.map(q=>q.prompt)])]).toLowerCase().includes(query)));
+  const topics=catalogTopics.filter(t=>(!interactiveOnly||interactiveIds.has(t.experiment_id))&&(!allowed||allowed.has(t.experiment_id))&&(!catalogArea||t.area===catalogArea)&&(!query||JSON.stringify([t.title,catalogText(t.title),t.summary,catalogText(t.summary),t.experiment_id,t.goal,t.relation,aliases.filter(i=>i.experiment_ids.includes(t.experiment_id)).map(i=>i.label),t.cases.map(c=>[c.description,c.questions.map(q=>q.prompt)])]).toLowerCase().includes(query)));
   const count=topics.reduce((n,t)=>n+t.cases.filter(c=>!level||c.level===level).length,0);
   $("catalogCount").textContent=interactiveOnly?`${topics.length} 门交互课 · 先预测，再调参，最后用实测与自检验证`:`${topics.length} 个实验主题 · ${count} 组练习`;
   const directory=$("catalogDirectory");directory.replaceChildren();

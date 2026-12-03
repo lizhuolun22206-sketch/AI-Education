@@ -338,7 +338,10 @@ function renderPage({focus=false}={}){
  window.LabReadings?.refreshReference?.();
  $("revisionEmpty").hidden=!!state.attempt;
  const heading=document.querySelector(`[data-view="${currentPage}"] h1`);
- document.title=`${heading?.textContent||"实验学习助手"} | 实验学习助手`;
+ const localize=window.uiLocale?.text || (value=>value);
+ const appTitle=localize("实验学习助手");
+ const headingText=localize(heading?.textContent||"");
+ document.title=currentPage==="home"||!headingText ? appTitle : `${headingText} | ${appTitle}`;
  if(focus){window.scrollTo(0,0);heading?.focus({preventScroll:true});}
  if(flowReady)revealRoutePanel({focus});
 }

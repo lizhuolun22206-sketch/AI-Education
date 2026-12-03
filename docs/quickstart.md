@@ -1,9 +1,9 @@
-# Start the textbook resource edition
+# Run the Physics Lab Notebook
 
-Current edition: 128 topics, 504 simulated datasets, 1512 original questions and 393 knowledge entries. Browse `/experiments`, choose a textbook or subject, open a topic and select a level. The crosswalk covers 169 catalogue entries from five publisher sources; composite items state their supported scope. This is not a universal national required-experiment list. All example data are teaching simulations. See `本轮教材资料扩充_20261012.md` for sources and upgrade details.
+Browse [`/experiments`](http://127.0.0.1:8000/experiments) after starting the server. Choose a subject or textbook, open a lab, and select a practice level. All sample readings are simulated. See the [knowledge sources](knowledge-sources.md) for the textbook crosswalk and references.
 
 
-You need Python 3.11 or newer. First installation needs internet access to download dependencies. No API key is required. The interface and teaching content are in Chinese.
+Use Python 3.11 or newer. The first startup downloads dependencies. For the English interface, choose **English** in the header. Some materials remain in Chinese.
 
 1. Extract the entire project to a folder you can write to.
 2. On macOS, double-click `start.command`. On Linux or macOS, you can instead open a terminal in this folder and run `sh start.sh`. On Windows, double-click `start.cmd`.
@@ -13,17 +13,12 @@ The launcher installs packages only inside the project's `.venv` folder. It crea
 
 ## Try the whole workflow
 
-1. Create a session with a student ID, choose the Ohm's law experiment, and optionally enter a course ID.
-2. Load the calculation-error example. Use the guided evidence fields, or inspect/edit the advanced JSON input. Submit it for diagnosis.
-3. Read the evidence assessment, next steps, and teaching hint. Expand “查看全部四级提示与完整解释” to access all four hint levels immediately. An incomplete-evidence example demonstrates requests for more information.
-4. Record the student's revision and its outcome. Then submit revised evidence if another diagnosis is needed.
-5. Open the saved sessions list to resume a session; leave the student filter blank to browse all sessions. Review its history and download its JSON record.
-6. Open the knowledge library to browse or search principles, data standards, and typical errors. If you edit the knowledge file, use Reload to read the updated file.
-7. Use the help/status area for the service status and links to API documentation.
+1. Open **Start a lab** and choose an experiment under **Change lab or draft settings**. You can use the generated record ID or edit it.
+2. On **Record**, enter your readings or load a teaching sample. On **Calculate**, enter your result, units, and steps.
+3. Choose **View feedback**. Review the evidence, record your revision, then go back to Calculate to check it again.
+4. Open **History** to resume or download a saved record. Open **Reference** for background and measurement guidance, or **Classroom** to join a class or assign labs.
 
-For another experiment, open “使用其他实验” and enter its experiment ID.
-
-All supported API operations have visible entry points in the interface. See [ACCESSIBILITY.md](ACCESSIBILITY.md) for keyboard use and the remaining assistive-technology checks.
+See [accessibility](accessibility.md) for keyboard controls and [the classroom guide](classroom.zh-CN.md) for teacher and student accounts.
 
 ## Optional model mode
 
@@ -44,6 +39,6 @@ Use a model available to your account that supports the app's structured respons
 - **Python missing or too old:** install Python 3.11 or newer, reopen the terminal, and rerun the launcher. If an old `.venv` already exists, rename that folder before retrying.
 - **No module named venv:** install your operating system's Python venv component, then rerun. The launcher does not install system software.
 - **Page will not open:** wait for the terminal's server startup message; use `http://`, confirm the port, and check that the terminal is still running. Do not open `app/static/index.html` directly as a file.
-- **Need a manual install:** use the commands in [README.md](README.md), which also covers Docker, API examples, knowledge-base editing, and tests.
+- **Need a manual install:** use the commands in the [repository README](../README.md).
 
-The supplied launch commands are for use on your own computer. This MVP has no user accounts or per-student access control.
+The launch scripts bind to `127.0.0.1` by default. See [deployment](render-deployment.zh-CN.md) for a shared installation with persistent storage.
